@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Funbox / 來玩聚 LINE 官方帳號一鍵抽獎</title>
+<title>12/3 12/4 陀螺抽選</title>
 <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px; color: #333; }
         h1 { text-align: center; font-size: 20px; color: #1f497d; margin-bottom: 5px; }
@@ -921,19 +921,21 @@ html.theme-dark .continuous-draw-skip {
     } catch (e) {}
 })();
 </script>
-<script id="draw-round-cleanup-1113-1114">
+<script id="draw-round-cleanup-1203-1204">
 (function(){
-  var marker = 'funbox_round_cleanup_1120_1121_v1';
+  var marker = 'funbox_round_cleanup_1203_1204_v1';
   try {
     if (localStorage.getItem(marker) !== 'done') {
+      // 清除所有舊期抽選紀錄與門市篩選選擇；保留好友清單、暗黑模式及自動抽選間隔。
+      var drawHistoryKeys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (/^(funbox_continuous_draw_.*_drawn|visited_draw_links_.*)$/.test(key || '')) {
+          drawHistoryKeys.push(key);
+        }
+      }
+      drawHistoryKeys.forEach(function(key){ try { localStorage.removeItem(key); } catch(e) {} });
       [
-        'funbox_continuous_draw_1113_1114_drawn',
-        'visited_draw_links_1113_1114',
-        'funbox_continuous_draw_1106_1107_drawn',
-        'visited_draw_links_1106_1107',
-        'funbox_continuous_draw_1002_1003_drawn',
-        'visited_draw_links_1002_1003',
-        'funbox_continuous_draw_v9_drawn',
         'funbox_selected_draw_region',
         'funbox_selected_draw_product',
         'funbox_selected_draw_time'
@@ -952,7 +954,7 @@ html.theme-dark .continuous-draw-skip {
 <h1 id="stores-title" style="display:none;; display:none !important">LINE 門市帳號一鍵快速加好友</h1>
 <p class="subtitle" id="stores-subtitle" style="display:none;; display:none !important">上方可直接依縣市篩選門市；點擊右側按鈕會開啟 LINE App 加好友（已點過會自動變灰色）</p>
 <div class="filter-btn-group" style="display:none;; display:none !important">
-<button class="filter-btn active" onclick="filterRegion('all', this)">全部 (77)</button>
+<button class="filter-btn active" onclick="filterRegion('all', this)">全部 (0)</button>
 <button class="filter-btn" onclick="filterRegion('台北市', this)">台北市 (13)</button><button class="filter-btn" onclick="filterRegion('新北市', this)">新北市 (8)</button><button class="filter-btn" onclick="filterRegion('桃園市', this)">桃園市 (7)</button><button class="filter-btn" onclick="filterRegion('新竹市', this)">新竹市 (3)</button><button class="filter-btn" onclick="filterRegion('新竹縣', this)">新竹縣 (2)</button><button class="filter-btn" onclick="filterRegion('苗栗縣', this)">苗栗縣 (1)</button><button class="filter-btn" onclick="filterRegion('台中市', this)">台中市 (9)</button><button class="filter-btn" onclick="filterRegion('彰化縣', this)">彰化縣 (2)</button><button class="filter-btn" onclick="filterRegion('雲林縣', this)">雲林縣 (1)</button><button class="filter-btn" onclick="filterRegion('嘉義市', this)">嘉義市 (3)</button><button class="filter-btn" onclick="filterRegion('台南市', this)">台南市 (5)</button><button class="filter-btn" onclick="filterRegion('高雄市', this)">高雄市 (14)</button><button class="filter-btn" onclick="filterRegion('屏東縣', this)">屏東縣 (3)</button><button class="filter-btn" onclick="filterRegion('宜蘭縣', this)">宜蘭縣 (1)</button><button class="filter-btn" onclick="filterRegion('花蓮縣', this)">花蓮縣 (1)</button><button class="filter-btn" onclick="filterRegion('台東縣', this)">台東縣 (2)</button><button class="filter-btn" onclick="filterRegion('澎湖縣', this)">澎湖縣 (1)</button></div>
 <div class="grid" id="storeGrid" style="display:none;; display:none !important">
 <div class="card" data-region="台北市"><div class="card-info"><div class="store-name">來玩聚-台北地下街店</div><span class="line-id">@453cqkyj</span></div><a class="add-btn" href="https://line.me/ti/p/~@453cqkyj" id="btn-453cqkyj" onclick="markVisited('453cqkyj')" rel="noopener" target="_blank">＋ 加好友</a></div>
@@ -1073,14 +1075,14 @@ html.theme-dark .continuous-draw-skip {
 </style>
 <div class="draw-title-wrap">
 <div class="draw-header-actions">
-<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/11/20 11:11</div>
+<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/02 11:08</div>
 <button aria-checked="false" aria-label="切換暗黑模式" class="theme-toggle" id="themeToggle" role="switch" type="button">
 <span aria-hidden="true" class="theme-toggle-icon" id="themeToggleIcon">🌙</span>
 <span class="theme-toggle-label" id="themeToggleLabel">暗黑模式</span>
 <span aria-hidden="true" class="theme-switch-track"><span class="theme-switch-thumb"></span></span>
 </button>
 </div>
-<h1 class="draw-main-title">11/20 11/21 抽選</h1>
+<h1 class="draw-main-title">12/3 12/4 陀螺抽選</h1>
 <div class="draw-mode-panel" id="drawModePanel">
 <div class="draw-mode-title">抽選模式</div>
 <div class="draw-mode-buttons">
@@ -1103,13 +1105,12 @@ html.theme-dark .continuous-draw-skip {
 <div aria-live="polite" id="continuousDrawAutoStatus" role="status" style="margin-top:8px;text-align:center;font-size:12px;line-height:1.5;color:#666;">自動偵測：目前為手動模式</div>
 </div>
 </div>
-<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">幾乎都沒賣</div></div>
-<div class="draw-filter-btn-group"><button class="filter-btn active" onclick="filterDrawRegion('all', this)">全部 (7)</button><button class="filter-btn" onclick="filterDrawRegion('台北市', this)">台北市 (3)</button><button class="filter-btn" onclick="filterDrawRegion('新北市', this)">新北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('桃園市', this)">桃園市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹市', this)">新竹市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹縣', this)">新竹縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('苗栗縣', this)">苗栗縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台中市', this)">台中市 (2)</button><button class="filter-btn" onclick="filterDrawRegion('彰化縣', this)">彰化縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('雲林縣', this)">雲林縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('嘉義市', this)">嘉義市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台南市', this)">台南市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('高雄市', this)">高雄市 (1)</button><button class="filter-btn" onclick="filterDrawRegion('屏東縣', this)">屏東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('宜蘭縣', this)">宜蘭縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('花蓮縣', this)">花蓮縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台東縣', this)">台東縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('澎湖縣', this)">澎湖縣 (0)</button></div>
+<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">目前尚無資料</div></div>
+<div class="draw-filter-btn-group"><button class="filter-btn active" onclick="filterDrawRegion('all', this)">全部 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台北市', this)">台北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新北市', this)">新北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('桃園市', this)">桃園市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹市', this)">新竹市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹縣', this)">新竹縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('苗栗縣', this)">苗栗縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台中市', this)">台中市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('彰化縣', this)">彰化縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('雲林縣', this)">雲林縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('嘉義市', this)">嘉義市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台南市', this)">台南市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('高雄市', this)">高雄市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('屏東縣', this)">屏東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('宜蘭縣', this)">宜蘭縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('花蓮縣', this)">花蓮縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台東縣', this)">台東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('澎湖縣', this)">澎湖縣 (0)</button></div>
 <div class="draw-secondary-filters">
 <div class="product-filter-wrap">
 <label class="product-filter-label" for="drawProductFilter">商品篩選：</label>
-<select class="product-filter-select" id="drawProductFilter" onchange="filterDrawProduct(this.value)">
-<option value="all">全部商品</option><option value="BX-09">BX-09</option><option value="BX-52">BX-52</option><option value="BX-53">BX-53</option><option value="BX-56">BX-56</option></select>
+<select class="product-filter-select" id="drawProductFilter" onchange="filterDrawProduct(this.value)"><option value="all">全部商品</option></select>
 </div>
 <div class="time-filter-wrap">
 <div class="product-filter-label">時間篩選：</div>
@@ -1123,9 +1124,9 @@ html.theme-dark .continuous-draw-skip {
 </div>
 <div class="draw-list">
 <div class="draw-city-group" data-draw-city-group="台北市"><div class="draw-city" data-draw-city-heading="台北市">台北市</div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="12:00"><div class="draw-store-name">來玩聚-台北地下街店</div><div class="draw-start">抽選/購買時間：2026/11/20 12:00～2026/11/21 19:30</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qcnCS0Fp" data-draw-id="draw-laiparty-taipei-underground-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Tv9Wpfs" data-draw-id="draw-laiparty-taipei-underground-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/slp9OtD" data-draw-id="draw-laiparty-taipei-underground-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-新光三越站前店</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/PMQDdkz" data-draw-id="draw-funbox-station-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/yBPLkVN" data-draw-id="draw-funbox-station-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5mnBc67" data-draw-id="draw-funbox-station-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div></div></div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-信義A8</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/U5j46EN" data-draw-id="draw-funbox-xinyi-a8-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/VDBzFRx" data-draw-id="draw-funbox-xinyi-a8-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+
+
+
 
 
 
@@ -1165,8 +1166,8 @@ html.theme-dark .continuous-draw-skip {
 
 <div class="draw-city-group" data-draw-city-group="台中市">
 <div class="draw-city" data-draw-city-heading="台中市">台中市</div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-文心秀泰</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5iu16JK" data-draw-id="draw-funbox-wenxin-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/s4ZaMpn" data-draw-id="draw-funbox-wenxin-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/oHrh9gr" data-draw-id="draw-funbox-wenxin-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div></div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-台中遠東</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QkPVQA5" data-draw-id="draw-funbox-taichung-far-eastern-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/uUUV4SO" data-draw-id="draw-funbox-taichung-far-eastern-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/UCVAFQA" data-draw-id="draw-funbox-taichung-far-eastern-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/P1DZh75" data-draw-id="draw-funbox-taichung-far-eastern-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+
+
 
 
 
@@ -1189,7 +1190,7 @@ html.theme-dark .continuous-draw-skip {
 
 </div>
 <div class="draw-city-group" data-draw-city-group="高雄市"><div class="draw-city" data-draw-city-heading="高雄市">高雄市</div>
-<div class="draw-store" data-draw-city="高雄市" data-draw-start-time="11:00"><div class="draw-store-name">義大世界購物廣場 Funbox 義大2館</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/O2eLlnz" data-draw-id="draw-funbox-eda-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 耀輝龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/P7gSNpu" data-draw-id="draw-funbox-eda-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+
 
 
 
@@ -1207,11 +1208,22 @@ html.theme-dark .continuous-draw-skip {
 </div>
 <div class="draw-city-group" data-draw-city-group="花蓮縣">
 <div class="draw-city" data-draw-city-heading="花蓮縣">花蓮縣</div>
-
+<div class="draw-store" data-draw-city="花蓮縣" data-draw-start-time="11:00">
+  <div class="draw-store-name">FUNBOX 花蓮店</div>
+  <div class="draw-start">抽選開始時間：2026/12/04 11:00</div>
+  <div class="draw-items">
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/TLfwFg0" data-draw-id="draw-funbox-hualien-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">BX-54 凱旋極神</div>
+    </div>
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Z6BIuBW" data-draw-id="draw-funbox-hualien-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">CX-20 豪華改造組</div>
+    </div>
+  </div>
+</div>
 </div>
 <div class="draw-city-group" data-draw-city-group="台東縣">
 <div class="draw-city" data-draw-city-heading="台東縣">台東縣</div>
-<div class="draw-store" data-draw-city="台東縣" data-draw-start-time="11:00"><div class="draw-store-name">來玩聚-台東家樂福</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 20:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/R8c4nOF" data-draw-id="draw-laiparty-taitung-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qm5BN9W" data-draw-id="draw-laiparty-taitung-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/VYLzhm6" data-draw-id="draw-laiparty-taitung-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/pCVAsLG" data-draw-id="draw-laiparty-taitung-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div></div></div>
+
 </div>
 <div class="draw-city-group" data-draw-city-group="澎湖縣"><div class="draw-city" data-draw-city-heading="澎湖縣">澎湖縣</div></div></div></div>
 <script id="default-missing-draw-time-to-1100">
@@ -1279,17 +1291,17 @@ html.theme-dark .continuous-draw-skip {
             // 以「列 ID」保存，避免同一個 URL 被誤貼到兩個不同商品時兩列一起變灰。
             let visited = [];
             try {
-                visited = JSON.parse(localStorage.getItem('visited_draw_links_1120_1121') || '[]');
+                visited = JSON.parse(localStorage.getItem('visited_draw_links_1203_1204') || '[]');
                 if (!Array.isArray(visited)) visited = [];
             } catch (e) { visited = []; }
             if (!visited.includes(id)) visited.push(id);
             try {
-                localStorage.setItem('visited_draw_links_1120_1121', JSON.stringify(visited));
+                localStorage.setItem('visited_draw_links_1203_1204', JSON.stringify(visited));
             } catch (e) {}
 
             // 連續抽選仍以 URL 為主，因此同步寫入網址紀錄。
             try {
-                const key = 'funbox_continuous_draw_1120_1121_drawn';
+                const key = 'funbox_continuous_draw_1203_1204_drawn';
                 const map = JSON.parse(localStorage.getItem(key) || '{}') || {};
                 const href = row.getAttribute('data-draw-href');
                 if (href) {
@@ -1314,12 +1326,12 @@ html.theme-dark .continuous-draw-skip {
             let visited = [];
             let drawnMapForQuick = {};
             try {
-                visited = JSON.parse(localStorage.getItem('visited_draw_links_1120_1121') || '[]');
+                visited = JSON.parse(localStorage.getItem('visited_draw_links_1203_1204') || '[]');
                 if (!Array.isArray(visited)) visited = [];
             } catch (e) { visited = []; }
             try {
                 drawnMapForQuick = JSON.parse(
-                    localStorage.getItem('funbox_continuous_draw_1120_1121_drawn') || '{}'
+                    localStorage.getItem('funbox_continuous_draw_1203_1204_drawn') || '{}'
                 ) || {};
             } catch (e) { drawnMapForQuick = {}; }
 
@@ -1337,7 +1349,7 @@ html.theme-dark .continuous-draw-skip {
             });
 
             try {
-                localStorage.setItem('visited_draw_links_1120_1121', JSON.stringify(visited));
+                localStorage.setItem('visited_draw_links_1203_1204', JSON.stringify(visited));
             } catch (e) {}
         }
 
@@ -1430,7 +1442,7 @@ html.theme-dark .continuous-draw-skip {
 (function () {
     "use strict";
 
-    var DRAWN_KEY = "funbox_continuous_draw_1120_1121_drawn";
+    var DRAWN_KEY = "funbox_continuous_draw_1203_1204_drawn";
     // 將舊版「已變灰／已點過」的抽獎按鈕同步到快速抽選紀錄。
     // 同一個網址下，換 HTML 不會清掉 localStorage；這裡把舊紀錄補進新的 DRAWN_KEY。
     function migrateLegacyDrawnRecords() {
@@ -1708,12 +1720,12 @@ html.theme-dark .continuous-draw-skip {
             if (rowId) {
                 var visited = [];
                 try {
-                    visited = JSON.parse(localStorage.getItem("visited_draw_links_1120_1121") || "[]");
+                    visited = JSON.parse(localStorage.getItem("visited_draw_links_1203_1204") || "[]");
                 } catch (e) {}
                 if (!visited.includes(rowId)) {
                     visited.push(rowId);
                     try {
-                        localStorage.setItem("visited_draw_links_1120_1121", JSON.stringify(visited));
+                        localStorage.setItem("visited_draw_links_1203_1204", JSON.stringify(visited));
                     } catch (e) {}
                 }
             }
@@ -1734,7 +1746,7 @@ html.theme-dark .continuous-draw-skip {
         var map = drawnMap();
         var visited = [];
         try {
-            visited = JSON.parse(localStorage.getItem("visited_draw_links_1120_1121") || "[]");
+            visited = JSON.parse(localStorage.getItem("visited_draw_links_1203_1204") || "[]");
             if (!Array.isArray(visited)) visited = [];
         } catch (e) { visited = []; }
 
@@ -2612,24 +2624,36 @@ function render() {
             btn.textContent = (candidateRegion === "all" ? "全部" : candidateRegion) + " (" + count + ")";
         });
 
-        // 2) 商品：依「縣市 + 時間」決定可選商品。
+        // 2) 商品：依目前抽選資料自動建立商品選項，再依「縣市 + 時間」篩選。
+        //    新的一期不需要沿用上一期的 BX 型號清單。
         var select = document.getElementById("drawProductFilter");
         if (select) {
-            Array.from(select.options).forEach(function(option){
-                var value = option.value || "all";
-                if (value === "all") {
-                    option.hidden = false;
-                    option.disabled = false;
-                    option.style.display = "";
-                    return;
-                }
+            var selectedProduct = product;
+            var modelSet = new Set();
+            stores.forEach(function(store){
+                store.models.forEach(function(model){ modelSet.add(model); });
+            });
+            var modelList = Array.from(modelSet).sort(function(a, b){
+                return a.localeCompare(b, "zh-Hant", {numeric:true});
+            });
+            select.innerHTML = '<option value="all">全部商品</option>';
+            modelList.forEach(function(model){
+                var option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
                 var available = stores.some(function(store){
-                    return matches(store, region, value, time);
+                    return matches(store, region, model, time);
                 });
                 option.hidden = !available;
                 option.disabled = !available;
                 option.style.display = available ? "" : "none";
+                select.appendChild(option);
             });
+            if (modelSet.has(selectedProduct) || selectedProduct === "all") {
+                select.value = selectedProduct;
+            } else {
+                select.value = "all";
+            }
         }
 
         // 3) 時間：依「縣市 + 商品」決定可選時間；按鈕只顯示時間名稱，不顯示數量。
@@ -2899,18 +2923,16 @@ function render() {
     const originalText = el.textContent;
 
     function resetDrawGrayState() {
-        // 清除目前 11/20-11/21 的紀錄，也一併清除前一期紀錄。
-        const keys = [
-            'funbox_continuous_draw_1120_1121_drawn',
-            'visited_draw_links_1120_1121',
-            'funbox_continuous_draw_1113_1114_drawn',
-            'visited_draw_links_1113_1114',
-            'funbox_continuous_draw_1106_1107_drawn',
-            'visited_draw_links_1106_1107',
-            'funbox_continuous_draw_1002_1003_drawn',
-            'visited_draw_links_1002_1003',
-            'funbox_continuous_draw_v9_drawn'
-        ];
+        // 清除所有抽選期別的已抽紀錄，但保留好友清單、主題及自動抽選間隔設定。
+        const keys = [];
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (/^(funbox_continuous_draw_.*_drawn|visited_draw_links_.*)$/.test(key || '')) {
+                    keys.push(key);
+                }
+            }
+        } catch (e) {}
         keys.forEach(function (key) {
             try { localStorage.removeItem(key); } catch (e) {}
         });
