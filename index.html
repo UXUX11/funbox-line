@@ -965,6 +965,14 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 }
 </style><style>
 /* Row-only draw UI */
+/* 只顯示已經有有效抽選網址的商品；尚未取得網址的商品框仍保留在 HTML 資料中。 */
+#page-draws .draw-store .draw-item:not([data-draw-href^="https://"]):not([data-draw-href^="http://"]) {
+  display: none !important;
+}
+/* 整家門市都沒有有效網址時，先隱藏整張門市卡；補上網址後會自動顯示。 */
+#page-draws .draw-store:not(:has(.draw-item[data-draw-href^="https://"], .draw-item[data-draw-href^="http://"])) {
+  display: none !important;
+}
 #page-draws .draw-item.draw-item-clickable {
   cursor: pointer;
 }
@@ -981,7 +989,7 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 </style>
 <div class="draw-title-wrap">
 <div class="draw-header-actions">
-<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/03 17:01</div>
+<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/03 17:11</div>
 <button aria-checked="false" aria-label="切換暗黑模式" class="theme-toggle" id="themeToggle" role="switch" type="button">
 <span aria-hidden="true" class="theme-toggle-icon" id="themeToggleIcon">🌙</span>
 <span class="theme-toggle-label" id="themeToggleLabel">暗黑模式</span>
@@ -2598,17 +2606,24 @@ function render() {
     function getDrawStores(){
         return Array.from(document.querySelectorAll("#page-draws .draw-store")).map(function(store){
             var models = new Set();
-            store.querySelectorAll(".draw-item .draw-product").forEach(function(productEl){
-                var model = normalizeModel(productEl.textContent || "");
+            var linkedItemCount = 0;
+            store.querySelectorAll(".draw-item").forEach(function(itemEl){
+                var href = String(itemEl.getAttribute("data-draw-href") || "").trim();
+                if (!/^https?:\/\/\S+$/i.test(href)) return;
+                linkedItemCount++;
+                var productEl = itemEl.querySelector(".draw-product");
+                var model = normalizeModel(productEl ? productEl.textContent : "");
                 if (model) models.add(model);
             });
+            // 沒有任何有效抽選網址的門市不參與畫面、篩選數量或自動抽選清單。
+            if (!linkedItemCount) return null;
             return {
                 el: store,
                 city: store.getAttribute("data-draw-city") || "",
                 time: store.getAttribute("data-draw-start-time") || "",
                 models: models
             };
-        });
+        }).filter(Boolean);
     }
 
     function matches(store, region, product, time){
@@ -2773,14 +2788,16 @@ function render() {
                 var anyItemVisible = false;
 
                 storeEl.querySelectorAll(".draw-item").forEach(function(item){
+                    var href = String(item.getAttribute("data-draw-href") || "").trim();
+                    var hasValidLink = /^https?:\/\/\S+$/i.test(href);
                     var productEl = item.querySelector(".draw-product");
                     var model = normalizeModel(productEl ? productEl.textContent : "");
-                    var itemAllowed = storeAllowed && (product === "all" || model === product);
+                    var itemAllowed = hasValidLink && storeAllowed && (product === "all" || model === product);
                     item.style.display = itemAllowed ? "" : "none";
                     if (itemAllowed) anyItemVisible = true;
                 });
 
-                var showStore = (region === "all" || city === region) && storeAllowed && (product === "all" || anyItemVisible);
+                var showStore = (region === "all" || city === region) && storeAllowed && anyItemVisible;
                 storeEl.style.display = showStore ? "" : "none";
                 if (showStore) anyStoreVisible = true;
             });
